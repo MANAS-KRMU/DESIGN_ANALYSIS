@@ -1,0 +1,58 @@
+==============================================================================
+INTELLIGENT COURIER PLANNING SYSTEM - EXECUTION TRACE
+==============================================================================
+Total Input Parcels : 10
+Vehicle Max Capacity: 25 kg
+
+--- PHASE 2A: PARCEL PRIORITIZATION (MERGE SORT) ---
+Merge Sort Comparisons: 23 | Quick Sort Comparisons: 34
+Rank  ID         Destination          Tier   Deadline   Wt(kg)   Value   
+------------------------------------------------------------------------------
+1     PKG-103    Noida_Sec18          1      1.5        8        110     
+2     PKG-106    Karol_Bagh           1      2.0        3        55      
+3     PKG-110    Gurugram_CyberHub    1      2.0        5        80      
+4     PKG-101    Connaught_Place      1      2.0        6        85      
+5     PKG-104    Dwarka               1      2.5        7        95      
+6     PKG-108    Dwarka               2      3.0        4        70      
+7     PKG-102    Saket                2      3.5        4        60      
+8     PKG-105    Gurugram_CyberHub    2      4.0        9        120     
+9     PKG-109    Saket                3      5.5        10       90      
+10    PKG-107    Noida_Sec18          3      6.0        5        45      
+
+--- PHASE 2B: OPTIMAL VEHICLE PACKING PLAN (0/1 KNAPSACK DP) ---
+Selected Parcels : 5 / 10
+Total Weight     : 25 / 25 kg (100.0% utilization)
+Optimal DP Value : 385 (vs Greedy Baseline Value: 350)
+Packed Manifest:
+  - PKG-106: Dest=Karol_Bagh, Weight=3kg, Value=55, Tier=1, Deadline=2.0h
+  - PKG-110: Dest=Gurugram_CyberHub, Weight=5kg, Value=80, Tier=1, Deadline=2.0h
+  - PKG-101: Dest=Connaught_Place, Weight=6kg, Value=85, Tier=1, Deadline=2.0h
+  - PKG-104: Dest=Dwarka, Weight=7kg, Value=95, Tier=1, Deadline=2.5h
+  - PKG-108: Dest=Dwarka, Weight=4kg, Value=70, Tier=2, Deadline=3.0h
+
+--- PHASE 3: SHORTEST PATHS (DIJKSTRA) & DELIVERY ROUTE (NN-TSP) ---
+Shortest Distances from Hub (Dijkstra):
+  * Connaught_Place     :   11.0 km  [Hub_Okhla -> Connaught_Place]
+  * Dwarka              :   23.0 km  [Hub_Okhla -> Saket -> Dwarka]
+  * Gurugram_CyberHub   :   20.5 km  [Hub_Okhla -> Saket -> Gurugram_CyberHub]
+  * Hub_Okhla           :    0.0 km  [Hub_Okhla]
+  * Karol_Bagh          :   15.5 km  [Hub_Okhla -> Connaught_Place -> Karol_Bagh]
+  * Noida_Sec18         :    8.0 km  [Hub_Okhla -> Noida_Sec18]
+  * Saket               :    6.5 km  [Hub_Okhla -> Saket]
+
+Delivery Stop Sequence : Hub_Okhla -> Connaught_Place -> Karol_Bagh -> Dwarka -> Gurugram_CyberHub -> Hub_Okhla
+Full Road Node Sequence: Hub_Okhla -> Connaught_Place -> Karol_Bagh -> Dwarka -> Gurugram_CyberHub -> Saket -> Hub_Okhla
+Total Route Distance   : 60.5 km
+Leg-by-Leg Breakdown:
+  Leg 1: Hub_Okhla -> Connaught_Place (11.0 km via Hub_Okhla -> Connaught_Place)
+  Leg 2: Connaught_Place -> Karol_Bagh (4.5 km via Connaught_Place -> Karol_Bagh)
+  Leg 3: Karol_Bagh -> Dwarka (13.0 km via Karol_Bagh -> Dwarka)
+  Leg 4: Dwarka -> Gurugram_CyberHub (11.5 km via Dwarka -> Gurugram_CyberHub)
+  Leg 5: Gurugram_CyberHub -> Hub_Okhla (20.5 km via Gurugram_CyberHub -> Saket -> Hub_Okhla)
+
+--- PHASE 4: RUNTIME PROFILING SUMMARY ---
+  1. Merge Sort Prioritization : 0.0750 ms
+  2. 0/1 Knapsack DP Packing   : 0.1659 ms
+  3. Dijkstra + NN-TSP Routing : 0.1511 ms
+  Total End-to-End Runtime     : 0.3921 ms
+==============================================================================

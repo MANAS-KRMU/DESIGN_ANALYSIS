@@ -1,0 +1,180 @@
+{
+  "description": "Small Delhi NCR Courier Dispatch Scenario (10 Parcels, 7 Delivery Zones, 25 kg Vehicle Capacity)",
+  "vehicle_capacity_kg": 25,
+  "network": {
+    "hub": "Hub_Okhla",
+    "locations": [
+      "Hub_Okhla",
+      "Connaught_Place",
+      "Karol_Bagh",
+      "Dwarka",
+      "Saket",
+      "Noida_Sec18",
+      "Gurugram_CyberHub"
+    ],
+    "coordinates": {
+      "Hub_Okhla": [
+        12.0,
+        4.0
+      ],
+      "Saket": [
+        8.0,
+        2.0
+      ],
+      "Noida_Sec18": [
+        18.0,
+        5.0
+      ],
+      "Connaught_Place": [
+        10.0,
+        11.0
+      ],
+      "Karol_Bagh": [
+        7.0,
+        13.0
+      ],
+      "Dwarka": [
+        2.0,
+        7.0
+      ],
+      "Gurugram_CyberHub": [
+        3.0,
+        1.0
+      ]
+    },
+    "edges": [
+      [
+        "Hub_Okhla",
+        "Saket",
+        6.5
+      ],
+      [
+        "Hub_Okhla",
+        "Noida_Sec18",
+        8.0
+      ],
+      [
+        "Hub_Okhla",
+        "Connaught_Place",
+        11.0
+      ],
+      [
+        "Saket",
+        "Gurugram_CyberHub",
+        14.0
+      ],
+      [
+        "Saket",
+        "Connaught_Place",
+        12.0
+      ],
+      [
+        "Saket",
+        "Dwarka",
+        16.5
+      ],
+      [
+        "Connaught_Place",
+        "Karol_Bagh",
+        4.5
+      ],
+      [
+        "Connaught_Place",
+        "Noida_Sec18",
+        13.5
+      ],
+      [
+        "Karol_Bagh",
+        "Dwarka",
+        13.0
+      ],
+      [
+        "Dwarka",
+        "Gurugram_CyberHub",
+        11.5
+      ]
+    ]
+  },
+  "parcels": [
+    {
+      "parcel_id": "PKG-101",
+      "destination": "Connaught_Place",
+      "weight": 6,
+      "value": 85,
+      "deadline_hrs": 2.0,
+      "priority_tier": 1
+    },
+    {
+      "parcel_id": "PKG-102",
+      "destination": "Saket",
+      "weight": 4,
+      "value": 60,
+      "deadline_hrs": 3.5,
+      "priority_tier": 2
+    },
+    {
+      "parcel_id": "PKG-103",
+      "destination": "Noida_Sec18",
+      "weight": 8,
+      "value": 110,
+      "deadline_hrs": 1.5,
+      "priority_tier": 1
+    },
+    {
+      "parcel_id": "PKG-104",
+      "destination": "Dwarka",
+      "weight": 7,
+      "value": 95,
+      "deadline_hrs": 2.5,
+      "priority_tier": 1
+    },
+    {
+      "parcel_id": "PKG-105",
+      "destination": "Gurugram_CyberHub",
+      "weight": 9,
+      "value": 120,
+      "deadline_hrs": 4.0,
+      "priority_tier": 2
+    },
+    {
+      "parcel_id": "PKG-106",
+      "destination": "Karol_Bagh",
+      "weight": 3,
+      "value": 55,
+      "deadline_hrs": 2.0,
+      "priority_tier": 1
+    },
+    {
+      "parcel_id": "PKG-107",
+      "destination": "Noida_Sec18",
+      "weight": 5,
+      "value": 45,
+      "deadline_hrs": 6.0,
+      "priority_tier": 3
+    },
+    {
+      "parcel_id": "PKG-108",
+      "destination": "Dwarka",
+      "weight": 4,
+      "value": 70,
+      "deadline_hrs": 3.0,
+      "priority_tier": 2
+    },
+    {
+      "parcel_id": "PKG-109",
+      "destination": "Saket",
+      "weight": 10,
+      "value": 90,
+      "deadline_hrs": 5.5,
+      "priority_tier": 3
+    },
+    {
+      "parcel_id": "PKG-110",
+      "destination": "Gurugram_CyberHub",
+      "weight": 5,
+      "value": 80,
+      "deadline_hrs": 2.0,
+      "priority_tier": 1
+    }
+  ]
+}
